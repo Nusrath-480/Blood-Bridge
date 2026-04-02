@@ -1,24 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
-
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import RegisterDonor from "./pages/RegisterDonor";
+import RequestBlood from "./pages/RequestBlood";
+import AvailableDonors from "./pages/AvailableDonors";
+import MapPage from "./pages/MapPage";
+import EmergencyAlert from "./pages/emergencyalert";
+import SearchPage from "./pages/SearchPage";
+import ProfilePage from "./pages/ProfilePage";
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+
+         {/* Donor Registration */}
+        <Route path="/register" element={<RegisterDonor />} />
+
+        {/* Request Blood */}
+        <Route path="/request" element={<RequestBlood />} />
+
+        {/* Donor List */}
+        <Route path="/donors" element={<AvailableDonors />} />
+
+        {/* Map */}
+        <Route path="/map" element={<MapPage />} />
+
+        <Route path="/emergency" element={<EmergencyAlert />} />
+
+        {/* Search */}
+        <Route path="/search" element={<SearchPage />} />
+
+        {/* Profile */}
+        <Route path="/profile" element={<ProfilePage />} />
+      </Routes>
+    </Router>
   );
 }
 
